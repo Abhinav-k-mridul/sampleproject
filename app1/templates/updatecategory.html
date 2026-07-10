@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="{% static 'css/page3.css' %}">
+
+</head>
+<body>
+    {% include "barrr.html" %}
+    <form method="post" action="/update_category_post/">
+        {%csrf_token%}
+        <div id="gev">
+            <input type="hidden" name="category_id" value="{{data.category_id}}">
+            <label> name</label>
+            <input type="text" name="category_name" value="{{data.category_name}}">
+            <label>description</label>
+            <input type="text" name="category_description" value="{{data.category_description}}">
+            <input type="submit">
+        </div>
+    </form>
+</body>
+</html>

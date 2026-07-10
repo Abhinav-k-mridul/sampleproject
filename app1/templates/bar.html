@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <div id="div1">
+        <a href="" class="bar">abouts us</a>
+        <a href="" class="bar">view</a>
+        <a href="" class="bar">run</a>
+        <a href="" class="bar">update</a>
+    </div>
+
+    <form action="/std_insert/" method="POST">
+        {%csrf_token%}
+        <div id="div2">
+           
+            <p class="p1">name</p>
+            <input type="text" name="std_name">
+            <p class="p1">age</p>
+            <input type="number" name="age">
+            <p class="p1">place</p>
+            <input type="text" name="place">
+            <p><input type="submit" value="add"></p>
+        </div>
+
+    </form>
+</body>
+
+</html>

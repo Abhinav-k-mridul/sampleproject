@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+            <link rel="stylesheet" href="{% static 'css/view_prd.css' %}">
+
+</head>
+
+<body>
+        {% include "barrr.html" %}
+
+    <table id="tab2">
+        <tr>
+            <th>product id</th>
+            <th>product name</th>
+            <th>price</th>
+            <th>stoc</th>
+        </tr>
+        {%for i in data%}
+
+        <tr>
+            <td>{{i.product_id}}</td>
+            <td>{{i.product_name}}</td>
+            <td>{{i.product_price}}</td>
+            <td>{{i.product_stock}}</td>
+            <td><a href="/delprod/{{i.product_id}}">🚮</a></td>
+            <td><a href="/updateprod/{{i.product_id}}">update</a></td>
+
+        </tr>
+        {%endfor%}
+
+    </table>
+</body>
+
+</html>

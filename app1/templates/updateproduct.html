@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="{% static 'css/page3.css' %}">
+
+</head>
+<body>
+    {% include "barrr.html" %}
+    <form method="post" action="/update_product_post/">
+        {%csrf_token%}
+        <div id="gev">
+            <input type="hidden" name="product_id" value="{{data.product_id}}">
+            <label>product name</label>
+            <input type="text" name="product_name" value="{{data.product_name}}">
+            <label>price</label>
+            <input type="number" name="product_price" value="{{data.product_price}}">
+            <label>stock</label>
+            <input type="number" name="product_stock" value="{{data.product_stock}}">
+            <input type="submit">
+        </div>
+    </form>
+</body>
+</html>
